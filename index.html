@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiproducto — Escenarios de Uso</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D0D0F;
+    --paper: #F5F3EE;
+    --paper-dark: #EDEAE2;
+    --accent1: #C8410A;  /* burnt orange */
+    --accent2: #1A4B8C;  /* deep blue */
+    --accent3: #2E7D60;  /* forest green */
+    --accent4: #6B3FA0;  /* violet */
+    --muted: #7A7670;
+    --border: #D8D4CB;
+    --node-bg: #FFFFFF;
+    --node-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --radius: 10px;
+
+    /* Per-scenario colors */
+    --s1: #C8410A;
+    --s2: #1A4B8C;
+    --s3: #2E7D60;
+    --s4: #6B3FA0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    right: 40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .header-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 640px;
+    position: relative;
+  }
+  header h1 span {
+    color: #E8AA72;
+  }
+  .header-context {
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    max-width: 700px;
+    line-height: 1.6;
+    position: relative;
+  }
+  .header-pills {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-top: 28px;
+    position: relative;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .pill-orange { color: #E8AA72; border-color: rgba(232,170,114,0.3); background: rgba(232,170,114,0.08); }
+  .pill-blue   { color: #7EB8F5; border-color: rgba(126,184,245,0.3); background: rgba(126,184,245,0.08); }
+  .pill-green  { color: #72D4A8; border-color: rgba(114,212,168,0.3); background: rgba(114,212,168,0.08); }
+  .pill-violet { color: #C8A8F5; border-color: rgba(200,168,245,0.3); background: rgba(200,168,245,0.08); }
+
+  /* ── CONTEXT STRIP ── */
+  .context-strip {
+    background: var(--paper-dark);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .context-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .context-block p {
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  /* ── TABS ── */
+  .tabs-wrapper {
+    background: var(--paper);
+    padding: 0 60px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 18px 24px 16px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    font-weight: 600;
+    border-bottom-color: currentColor;
+  }
+  .tab-btn[data-tab="overview"].active { color: var(--ink); }
+  .tab-btn[data-tab="s1"].active { color: var(--s1); }
+  .tab-btn[data-tab="s2"].active { color: var(--s2); }
+  .tab-btn[data-tab="s3"].active { color: var(--s3); }
+  .tab-btn[data-tab="s4"].active { color: var(--s4); }
+  .tab-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* ── CONTENT ── */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .content-area { padding: 48px 60px 80px; }
+
+  /* ── OVERVIEW ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .scenario-card {
+    background: var(--node-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.22s;
+    position: relative;
+    overflow: hidden;
+  }
+  .scenario-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .scenario-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+  }
+  .scenario-card[data-color="s1"]::before { background: var(--s1); }
+  .scenario-card[data-color="s2"]::before { background: var(--s2); }
+  .scenario-card[data-color="s3"]::before { background: var(--s3); }
+  .scenario-card[data-color="s4"]::before { background: var(--s4); }
+  .card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .scenario-card[data-color="s1"] .card-num { color: var(--s1); }
+  .scenario-card[data-color="s2"] .card-num { color: var(--s2); }
+  .scenario-card[data-color="s3"] .card-num { color: var(--s3); }
+  .scenario-card[data-color="s4"] .card-num { color: var(--s4); }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .card-desc {
+    font-size: 13.5px; font-weight: 300;
+    line-height: 1.6; color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .card-meta { display: flex; flex-direction: column; gap: 6px; }
+  .card-meta-row {
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .meta-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); min-width: 52px;
+    padding-top: 1px;
+  }
+  .meta-val { font-size: 13px; font-weight: 400; color: var(--ink); }
+
+  /* Design principles */
+  .principles-section { margin-top: 40px; }
+  .principles-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px;
+  }
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .principle-card {
+    background: var(--node-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .principle-icon {
+    font-size: 22px; margin-bottom: 10px;
+  }
+  .principle-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .principle-card p {
+    font-size: 12.5px; font-weight: 300;
+    line-height: 1.55; color: var(--muted);
+  }
+
+  /* ── SCENARIO PAGES ── */
+  .scenario-header {
+    display: flex; align-items: flex-start;
+    gap: 24px; margin-bottom: 40px;
+  }
+  .scenario-num-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 56px; font-weight: 800;
+    line-height: 1; opacity: 0.12;
+    flex-shrink: 0;
+  }
+  .scenario-title-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 800;
+    line-height: 1.15; margin-bottom: 8px;
+  }
+  .scenario-subtitle {
+    font-size: 15px; font-weight: 300;
+    color: var(--muted); line-height: 1.5;
+    max-width: 560px;
+  }
+
+  /* Scenario info cards */
+  .scenario-info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .info-card {
+    background: var(--node-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .info-card-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .info-card-val {
+    font-size: 13.5px; font-weight: 400;
+    line-height: 1.5; color: var(--ink);
+  }
+
+  /* Flow diagram */
+  .flow-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 24px;
+  }
+  .flow-track {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .flow-node {
+    flex-shrink: 0;
+    width: 180px;
+    background: var(--node-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: relative;
+    box-shadow: var(--node-shadow);
+    transition: box-shadow 0.2s;
+  }
+  .flow-node:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+  .flow-node.start {
+    border-left-width: 3px;
+  }
+  .flow-node.decision {
+    background: var(--paper-dark);
+    border-style: dashed;
+  }
+  .flow-node.end {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .flow-node.end .node-label { color: rgba(255,255,255,0.7); }
+  .flow-node.end .node-title { color: #fff; }
+  .flow-node.highlight {
+    border-width: 2px;
+  }
+  .node-step {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .node-title {
+    font-size: 13px; font-weight: 600;
+    line-height: 1.35; color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .node-desc {
+    font-size: 11.5px; font-weight: 300;
+    line-height: 1.5; color: var(--muted);
+  }
+  .node-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 10px; font-weight: 600;
+    background: currentColor;
+  }
+  .node-badge span {
+    color: var(--node-bg);
+    mix-blend-mode: normal;
+  }
+
+  /* Arrow between nodes */
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0 4px;
+    color: var(--muted);
+  }
+  .flow-arrow svg { width: 28px; height: 16px; }
+
+  /* Branch flow for scenarios with splits */
+  .flow-branches {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .flow-branch {
+    flex: 1;
+    background: var(--paper-dark);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .branch-label {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    color: #fff;
+  }
+  .branch-label.yes { background: #2E7D60; }
+  .branch-label.no  { background: #C8410A; }
+  .branch-label.partial { background: #1A4B8C; }
+  .branch-steps { display: flex; flex-direction: column; gap: 10px; }
+  .branch-step {
+    background: var(--node-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .branch-step-title {
+    font-size: 12.5px; font-weight: 600; margin-bottom: 4px;
+  }
+  .branch-step-desc {
+    font-size: 11.5px; font-weight: 300; color: var(--muted); line-height: 1.5;
+  }
+  .branch-arrow {
+    text-align: center;
+    color: var(--muted); font-size: 16px;
+    padding: 2px 0;
+  }
+
+  /* Two-col layout for scenario detail */
+  .scenario-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .detail-card {
+    background: var(--node-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .detail-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+  }
+  .detail-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .detail-list li {
+    font-size: 13.5px; font-weight: 300;
+    line-height: 1.5; color: var(--ink);
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .detail-list li::before {
+    content: '→';
+    font-size: 11px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  /* Scenario-specific color theming */
+  .theme-s1 .scenario-num-big,
+  .theme-s1 .flow-node.start,
+  .theme-s1 .node-step { color: var(--s1); }
+  .theme-s1 .flow-node.start { border-left-color: var(--s1); }
+  .theme-s1 .flow-node.highlight { border-color: var(--s1); }
+  .theme-s1 .detail-list li::before { color: var(--s1); }
+
+  .theme-s2 .scenario-num-big,
+  .theme-s2 .flow-node.start,
+  .theme-s2 .node-step { color: var(--s2); }
+  .theme-s2 .flow-node.start { border-left-color: var(--s2); }
+  .theme-s2 .flow-node.highlight { border-color: var(--s2); }
+  .theme-s2 .detail-list li::before { color: var(--s2); }
+
+  .theme-s3 .scenario-num-big,
+  .theme-s3 .flow-node.start,
+  .theme-s3 .node-step { color: var(--s3); }
+  .theme-s3 .flow-node.start { border-left-color: var(--s3); }
+  .theme-s3 .flow-node.highlight { border-color: var(--s3); }
+  .theme-s3 .detail-list li::before { color: var(--s3); }
+
+  .theme-s4 .scenario-num-big,
+  .theme-s4 .flow-node.start,
+  .theme-s4 .node-step { color: var(--s4); }
+  .theme-s4 .flow-node.start { border-left-color: var(--s4); }
+  .theme-s4 .flow-node.highlight { border-color: var(--s4); }
+  .theme-s4 .detail-list li::before { color: var(--s4); }
+
+  /* Scrollable flow wrapper */
+  .flow-scroll {
+    overflow-x: auto;
+    padding-bottom: 16px;
+  }
+  .flow-main {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: max-content;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    header, .context-strip, .tabs-wrapper, .content-area { padding-left: 24px; padding-right: 24px; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: 1fr 1fr; }
+    .scenario-info-row { grid-template-columns: 1fr 1fr; }
+    .scenario-detail-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-label">Diseño de Producto</div>
+  <h1>Modelo <span>Multiproducto</span><br>Escenarios de Uso</h1>
+  <p class="header-context">
+    Un cliente acude a oficina para adquirir un producto financiero. El banco identifica oportunidades de solución multiproducto mediante un modelo asistido y/o digital, buscando ampliar la colocación con productos complementarios.
+  </p>
+  <div class="header-pills">
+    <span class="pill pill-orange">E1 · Conversión inmediata</span>
+    <span class="pill pill-blue">E2 · Retoma asistida</span>
+    <span class="pill pill-green">E3 · Autogestión digital</span>
+    <span class="pill pill-violet">E4 · Flexibilidad de cupo</span>
+  </div>
+</header>
+
+<!-- CONTEXT STRIP -->
+<div class="context-strip">
+  <div class="context-block">
+    <h3>Reto de Diseño</h3>
+    <p>Evolucionar la venta tradicional hacia una lógica de solución integral, conectando necesidades del cliente con oportunidades de negocio en un mismo journey o a lo largo del tiempo.</p>
+  </div>
+  <div class="context-block">
+    <h3>Objetivo Estratégico</h3>
+    <p>Aumentar la relevancia, continuidad y profundidad de la relación con el cliente. No se trata de vender más productos, sino de ofrecer soluciones pertinentes.</p>
+  </div>
+  <div class="context-block">
+    <h3>Principios Operativos</h3>
+    <p>Persistencia de contexto · Claridad de valor · Reducción de fricción · Diseño system consistente · Fallback simple siempre disponible.</p>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="overview">Visión General</button>
+    <button class="tab-btn" data-tab="s1">
+      <span class="tab-dot" style="background:var(--s1)"></span>
+      E1 · Conversión Inmediata
+    </button>
+    <button class="tab-btn" data-tab="s2">
+      <span class="tab-dot" style="background:var(--s2)"></span>
+      E2 · Retoma Asistida
+    </button>
+    <button class="tab-btn" data-tab="s3">
+      <span class="tab-dot" style="background:var(--s3)"></span>
+      E3 · Autogestión Digital
+    </button>
+    <button class="tab-btn" data-tab="s4">
+      <span class="tab-dot" style="background:var(--s4)"></span>
+      E4 · Flexibilidad de Cupo
+    </button>
+  </div>
+</div>
+
+<!-- ══ OVERVIEW ══ -->
+<div class="tab-content active" id="tab-overview">
+  <div class="content-area">
+    <div class="overview-grid">
+
+      <div class="scenario-card" data-color="s1" onclick="switchTab('s1')">
+        <div class="card-num">Escenario 1</div>
+        <div class="card-title">Conversión Asistida Inmediata</div>
+        <div class="card-desc">Aceptación completa en canal asistido. Cliente en oficina con intención clara, oferta multiproducto como extensión del producto base, decisión en tiempo real.</div>
+        <div class="card-meta">
+          <div class="card-meta-row"><span class="meta-label">Foco</span><span class="meta-val">Velocidad y cierre en el mismo momento</span></div>
+          <div class="card-meta-row"><span class="meta-label">Valor</span><span class="meta-val">Maximiza conversión en un solo contacto</span></div>
+          <div class="card-meta-row"><span class="meta-label">Resultado</span><span class="meta-val">Conversión completa durante la visita</span></div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-color="s2" onclick="switchTab('s2')">
+        <div class="card-num">Escenario 2</div>
+        <div class="card-title">Retoma Asistida Parcial</div>
+        <div class="card-desc">Conversión parcial con reactivación comercial para cross-selling. El cliente acepta solo un producto; la oferta complementaria se mantiene activa con seguimiento.</div>
+        <div class="card-meta">
+          <div class="card-meta-row"><span class="meta-label">Foco</span><span class="meta-val">Trazabilidad y reactivación comercial</span></div>
+          <div class="card-meta-row"><span class="meta-label">Valor</span><span class="meta-val">No se pierde la oportunidad comercial</span></div>
+          <div class="card-meta-row"><span class="meta-label">Resultado</span><span class="meta-val">Incremento del cross-selling</span></div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-color="s3" onclick="switchTab('s3')">
+        <div class="card-num">Escenario 3</div>
+        <div class="card-title">Continuidad en Autogestión Digital</div>
+        <div class="card-desc">Transición de asistencia presencial a autogestión digital. El cliente quiere revisar la oferta con calma; el asesor envía un link persistente con el contexto pre-cargado.</div>
+        <div class="card-meta">
+          <div class="card-meta-row"><span class="meta-label">Foco</span><span class="meta-val">Omnicanalidad sin fricción</span></div>
+          <div class="card-meta-row"><span class="meta-label">Valor</span><span class="meta-val">Reduce abandono por falta de tiempo</span></div>
+          <div class="card-meta-row"><span class="meta-label">Resultado</span><span class="meta-val">Conversión en autogestión</span></div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-color="s4" onclick="switchTab('s4')">
+        <div class="card-num">Escenario 4</div>
+        <div class="card-title">Flexibilidad de Cupo</div>
+        <div class="card-desc">Oferta multiproducto con cupo total preaprobado. El cliente elige distribuir el cupo entre varios productos o concentrarlo en uno solo. Configuración dinámica en tiempo real.</div>
+        <div class="card-meta">
+          <div class="card-meta-row"><span class="meta-label">Foco</span><span class="meta-val">Personalización y control del cliente</span></div>
+          <div class="card-meta-row"><span class="meta-label">Valor</span><span class="meta-val">Incrementa percepción de relevancia</span></div>
+          <div class="card-meta-row"><span class="meta-label">Resultado</span><span class="meta-val">Mayor aceptación y ticket comercial</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="principles-section">
+      <h2>Principios de Diseño Transversales</h2>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <div class="principle-icon">💡</div>
+          <h4>Primero el valor, luego el producto</h4>
+          <p>La oferta se conecta con la necesidad del cliente antes de nombrar el producto o sus condiciones.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">🎯</div>
+          <h4>No sobrecargar la decisión</h4>
+          <p>Máximo 2–3 productos por bundle. Presentación simple y comparativa, sin abrumar con opciones.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">↩️</div>
+          <h4>Fallback simple siempre</h4>
+          <p>El cliente siempre puede declinar sin fricción, volver a configurar, o tomar solo el producto base.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">🔗</div>
+          <h4>Diseñar continuidad</h4>
+          <p>El contexto persiste entre canales y momentos. Nunca se le pide al cliente empezar desde cero.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">📊</div>
+          <h4>Conectar con métricas</h4>
+          <p>Cada touchpoint es trazable: conversión, profundización, canal de cierre, asesor asignado.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">🤝</div>
+          <h4>Acompañamiento, no presión</h4>
+          <p>El seguimiento post-visita se percibe como ayuda contextual, no como insistencia comercial.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ESCENARIO 1 ══ -->
+<div class="tab-content" id="tab-s1">
+  <div class="content-area theme-s1">
+    <div class="scenario-header">
+      <div class="scenario-num-big">01</div>
+      <div class="scenario-title-block">
+        <h2>Conversión Asistida Inmediata</h2>
+        <p class="scenario-subtitle">El cliente llega a oficina con una necesidad financiera. El asesor identifica la oportunidad, el sistema valida el perfil y se presenta la oferta multiproducto. El cliente acepta en el mismo momento.</p>
+      </div>
+    </div>
+
+    <div class="scenario-info-row">
+      <div class="info-card">
+        <div class="info-card-label">Canal</div>
+        <div class="info-card-val">Asistido en oficina</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Decisión</div>
+        <div class="info-card-val">Tiempo real, mismo momento</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Objetivo cliente</div>
+        <div class="info-card-val">Resolver necesidad financiera de forma simple y confiable</div>
+      </div>
+    </div>
+
+    <div class="flow-section">
+      <h3>Flujo del Escenario</h3>
+      <div class="flow-scroll">
+        <div class="flow-main">
+          <div class="flow-node start">
+            <div class="node-step">Inicio</div>
+            <div class="node-title">Cliente en oficina</div>
+            <div class="node-desc">Llega con necesidad financiera principal</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node">
+            <div class="node-step">Paso 1</div>
+            <div class="node-title">Identificación de necesidad</div>
+            <div class="node-desc">Asesor identifica producto principal solicitado</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node">
+            <div class="node-step">Paso 2</div>
+            <div class="node-title">Consulta de perfil</div>
+            <div class="node-desc">Sistema verifica: datos, capacidad crediticia, elegibilidad</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node highlight">
+            <div class="node-step">Paso 3</div>
+            <div class="node-title">Oferta multiproducto</div>
+            <div class="node-desc">Asesor visualiza oferta sugerida y presenta el bundle como valor agregado</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node decision">
+            <div class="node-step">Decisión</div>
+            <div class="node-title">¿Acepta el cliente?</div>
+            <div class="node-desc">Evaluación en tiempo real</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-branches" style="margin-top:20px">
+        <div class="flow-branch">
+          <div class="branch-label yes">✓ SÍ — Acepta</div>
+          <div class="branch-steps">
+            <div class="branch-step">
+              <div class="branch-step-title">Confirmación de detalle</div>
+              <div class="branch-step-desc">Asesor confirma los productos incluidos en el bundle</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Consolidación en sistema</div>
+              <div class="branch-step-desc">Sistema consolida la solicitud multiproducto</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Firma</div>
+              <div class="branch-step-desc">Firma digital o física según disponibilidad</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step" style="border-color: var(--s1)">
+              <div class="branch-step-title" style="color:var(--s1)">🎉 Desembolso</div>
+              <div class="branch-step-desc">Activación inmediata de productos</div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-branch">
+          <div class="branch-label no">✕ NO — No acepta</div>
+          <div class="branch-steps">
+            <div class="branch-step">
+              <div class="branch-step-title">Derivación a otro escenario</div>
+              <div class="branch-step-desc">Se evalúa si aplica el Escenario 2 (retoma parcial) o Escenario 3 (autogestión digital)</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Fin de interacción actual</div>
+              <div class="branch-step-desc">Se cierra el flujo de E1. El contexto puede persistir para reactivación</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-detail-grid">
+      <div class="detail-card">
+        <h4>Punto Crítico de Diseño</h4>
+        <ul class="detail-list">
+          <li>Lograr que la oferta multiproducto se perciba como relevante, no como presión comercial</li>
+          <li>Hacer entendible la relación entre productos, beneficios y cupo disponible</li>
+          <li>Gestionar la carga cognitiva en el momento de decisión</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h4>Resultado Esperado</h4>
+        <ul class="detail-list">
+          <li>Toma de uno o varios productos en el mismo flujo de atención</li>
+          <li>Conversión completa durante la visita a la oficina</li>
+          <li>Experiencia fluida sin reprocesos ni fricción innecesaria</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ESCENARIO 2 ══ -->
+<div class="tab-content" id="tab-s2">
+  <div class="content-area theme-s2">
+    <div class="scenario-header">
+      <div class="scenario-num-big">02</div>
+      <div class="scenario-title-block">
+        <h2>Retoma Asistida Parcial</h2>
+        <p class="scenario-subtitle">El cliente acepta solo el producto base. La oferta complementaria queda en estado "Pendiente" y se activa un flujo de reactivación comercial con seguimiento multicanal.</p>
+      </div>
+    </div>
+
+    <div class="scenario-info-row">
+      <div class="info-card">
+        <div class="info-card-label">Tipo</div>
+        <div class="info-card-val">Conversión parcial + reactivación</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Canal</div>
+        <div class="info-card-val">Asistido → Email / SMS / WhatsApp</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Objetivo cliente</div>
+        <div class="info-card-val">Resolver necesidad principal y evaluar el adicional con más tiempo</div>
+      </div>
+    </div>
+
+    <div class="flow-section">
+      <h3>Flujo del Escenario</h3>
+      <div class="flow-scroll">
+        <div class="flow-main">
+          <div class="flow-node start">
+            <div class="node-step">Inicio</div>
+            <div class="node-title">Cliente en oficina</div>
+            <div class="node-desc">Llegada, identificación, consulta de perfil (igual que E1)</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node highlight">
+            <div class="node-step">Paso 1</div>
+            <div class="node-title">Oferta multiproducto</div>
+            <div class="node-desc">Asesor presenta el bundle como valor agregado</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node decision">
+            <div class="node-step">Decisión</div>
+            <div class="node-title">¿Acepta?</div>
+            <div class="node-desc">Sí / parcial / no</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-branches" style="margin-top:20px">
+        <div class="flow-branch">
+          <div class="branch-label yes">✓ SÍ / 1 producto</div>
+          <div class="branch-steps">
+            <div class="branch-step">
+              <div class="branch-step-title">Cierre parcial</div>
+              <div class="branch-step-desc">Firma y desembolso del producto aceptado</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step" style="border-color: var(--s2)">
+              <div class="branch-step-title" style="color:var(--s2)">Estado: "Pendiente"</div>
+              <div class="branch-step-desc">Sistema guarda: oferta presentada, contexto (necesidad/argumento), estado pendiente</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">🔔 Activación de seguimiento</div>
+              <div class="branch-step-desc">Flujo de reactivación: Asesor asignado (follow-up) + Trigger de comunicación (email/SMS/push/WhatsApp)</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Recontacto contextualizado</div>
+              <div class="branch-step-desc">Beneficio del producto complementario · Relación con producto adquirido · Llamado a acción claro</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Retoma sin contexto perdido</div>
+              <div class="branch-step-desc">Sistema recupera contexto previo. Asesor retoma desde el valor ya presentado</div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-branch">
+          <div class="branch-label no">✕ Pendiente 1 o 2 productos</div>
+          <div class="branch-steps">
+            <div class="branch-step">
+              <div class="branch-step-title">Cierre del producto base</div>
+              <div class="branch-step-desc">Se procede solo con la necesidad principal del cliente</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Nurturing de baja frecuencia</div>
+              <div class="branch-step-desc">El cliente entra en ciclo de nurturing no intrusivo si rechaza el recontacto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-detail-grid">
+      <div class="detail-card">
+        <h4>Punto Crítico de Diseño</h4>
+        <ul class="detail-list">
+          <li>Mantener continuidad entre la conversación inicial y la reactivación posterior</li>
+          <li>El segundo contacto debe percibirse como acompañamiento oportuno, no presión</li>
+          <li>Permitir retoma simple desde link o contacto con asesor</li>
+          <li>El cliente no debe reconstruir el contexto desde cero</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h4>Objetivo del Negocio</h4>
+        <ul class="detail-list">
+          <li>Aprovechar la conversión parcial para impulsar una segunda colocación</li>
+          <li>Incrementar la profundización comercial sin afectar la experiencia</li>
+          <li>Comunicación proactiva desde el Producto + pull por parte del Asesor</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ESCENARIO 3 ══ -->
+<div class="tab-content" id="tab-s3">
+  <div class="content-area theme-s3">
+    <div class="scenario-header">
+      <div class="scenario-num-big">03</div>
+      <div class="scenario-title-block">
+        <h2>Continuidad en Autogestión Digital</h2>
+        <p class="scenario-subtitle">El cliente quiere revisar con calma. El asesor envía la oferta por canal digital con un link persistente. El sistema pre-valida la identidad para que el cliente retome sin fricción.</p>
+      </div>
+    </div>
+
+    <div class="scenario-info-row">
+      <div class="info-card">
+        <div class="info-card-label">Canal</div>
+        <div class="info-card-val">Oficina → WhatsApp / Email / SMS</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Autenticación</div>
+        <div class="info-card-val">SSO — Identidad pre-validada en oficina</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Objetivo cliente</div>
+        <div class="info-card-val">Revisar la oferta, comparar opciones y decidir a su ritmo</div>
+      </div>
+    </div>
+
+    <div class="flow-section">
+      <h3>Flujo del Escenario</h3>
+      <div class="flow-scroll">
+        <div class="flow-main">
+          <div class="flow-node start">
+            <div class="node-step">Inicio</div>
+            <div class="node-title">Oficina: NO acepta</div>
+            <div class="node-desc">"Lo quiero revisar con calma"</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node highlight">
+            <div class="node-step">Puente</div>
+            <div class="node-title">Envío al canal digital</div>
+            <div class="node-desc">Asesor dispara link persistente por WhatsApp, Email o SMS</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node">
+            <div class="node-step">Transición</div>
+            <div class="node-title">Autenticación SSO</div>
+            <div class="node-desc">Identidad pre-validada en oficina. Landing: "Hola [Nombre], continúa tu oferta"</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node">
+            <div class="node-step">Interacción</div>
+            <div class="node-title">Autogestión</div>
+            <div class="node-desc">Comparador de beneficios del bundle. Ajuste de variables autónomo</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node">
+            <div class="node-step">Decisión</div>
+            <div class="node-title">Acepta Oferta Multi</div>
+            <div class="node-desc">Datos ya cargados desde oficina. Proceso simplificado</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node end">
+            <div class="node-step">Cierre</div>
+            <div class="node-title">Desembolso digital</div>
+            <div class="node-desc">OTP · Firma biométrica · Notificación al asesor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-detail-grid">
+      <div class="detail-card">
+        <h4>Componentes Clave del Canal Digital</h4>
+        <ul class="detail-list">
+          <li>Link persistente con contexto de oficina embebido</li>
+          <li>Comparador visual: ¿Qué gano si llevo los dos vs. uno solo?</li>
+          <li>Ajuste autónomo de variables (cupo, plazos)</li>
+          <li>Formalización con OTP o firma biométrica</li>
+          <li>Notificación al asesor para trazabilidad y comisión</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h4>Punto Crítico de Diseño</h4>
+        <ul class="detail-list">
+          <li>Transición fluida entre canales sin empezar de cero</li>
+          <li>El cliente debe reconocer inmediatamente la oferta al abrir el link</li>
+          <li>Garantizar continuidad omnicanal sin fricción</li>
+          <li>Asegurar que el asesor sea referenciado para mantener la relación comercial</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ESCENARIO 4 ══ -->
+<div class="tab-content" id="tab-s4">
+  <div class="content-area theme-s4">
+    <div class="scenario-header">
+      <div class="scenario-num-big">04</div>
+      <div class="scenario-title-block">
+        <h2>Oferta Multiproducto con Flexibilidad de Cupo</h2>
+        <p class="scenario-subtitle">El sistema arma un bundle con cupo total preaprobado. El cliente elige cómo usarlo: distribuir entre varios productos o concentrar en uno. El sistema actualiza beneficios y condiciones en tiempo real.</p>
+      </div>
+    </div>
+
+    <div class="scenario-info-row">
+      <div class="info-card">
+        <div class="info-card-label">Modelo</div>
+        <div class="info-card-val">Cupo total preaprobado, 2–3 productos máximo</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Configuración</div>
+        <div class="info-card-val">Dinámica en tiempo real por el cliente</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Objetivo cliente</div>
+        <div class="info-card-val">Elegir la forma de crédito que mejor se ajuste a su intención real de uso</div>
+      </div>
+    </div>
+
+    <div class="flow-section">
+      <h3>Flujo del Escenario</h3>
+      <div class="flow-scroll">
+        <div class="flow-main">
+          <div class="flow-node start">
+            <div class="node-step">Inicio</div>
+            <div class="node-title">Cliente en oficina</div>
+            <div class="node-desc">Perfil consultado. Sistema arma el bundle</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node highlight">
+            <div class="node-step">Presentación</div>
+            <div class="node-title">Cupo total</div>
+            <div class="node-desc">"Tienes $X para usar como prefieras"</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node">
+            <div class="node-step">Visualización</div>
+            <div class="node-title">Opciones A y B</div>
+            <div class="node-desc">A: Distribuir entre productos · B: Concentrar en uno</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node">
+            <div class="node-step">Configuración</div>
+            <div class="node-title">Ajuste en tiempo real</div>
+            <div class="node-desc">Beneficios · Condiciones · Impacto (cuotas, disponibilidad)</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 28 16"><path d="M0 8h22M18 4l6 4-6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flow-node decision">
+            <div class="node-step">Decisión</div>
+            <div class="node-title">¿Acepta?</div>
+            <div class="node-desc">Con configuración elegida</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-branches" style="margin-top:20px">
+        <div class="flow-branch">
+          <div class="branch-label yes">✓ SÍ — Acepta</div>
+          <div class="branch-steps">
+            <div class="branch-step">
+              <div class="branch-step-title">Formalización</div>
+              <div class="branch-step-desc">Consolidación de productos según configuración elegida por el cliente</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Firma / Aceptación</div>
+              <div class="branch-step-desc">Asistida por el asesor o digital según disponibilidad</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step" style="border-color: var(--s4)">
+              <div class="branch-step-title" style="color:var(--s4)">🎉 Desembolso</div>
+              <div class="branch-step-desc">Activación de productos según distribución configurada</div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-branch">
+          <div class="branch-label no">✕ NO — No acepta</div>
+          <div class="branch-steps">
+            <div class="branch-step">
+              <div class="branch-step-title">Volver a configuración</div>
+              <div class="branch-step-desc">El cliente puede ajustar la distribución y revisar nuevamente</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Fallback a oferta sugerida</div>
+              <div class="branch-step-desc">Se presenta la distribución sugerida por el sistema como punto de partida</div>
+            </div>
+            <div class="branch-arrow">↓</div>
+            <div class="branch-step">
+              <div class="branch-step-title">Estrategias trigger</div>
+              <div class="branch-step-desc">Activación de flujos de seguimiento según contexto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-detail-grid">
+      <div class="detail-card">
+        <h4>Punto Crítico de Diseño</h4>
+        <ul class="detail-list">
+          <li>Explicar de forma simple la lógica del cupo total sin generar confusión</li>
+          <li>Evitar que la flexibilidad agregue complejidad innecesaria</li>
+          <li>Reducir la carga cognitiva en la toma de decisión</li>
+          <li>La comparación A vs B debe ser visual e intuitiva</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h4>Objetivo del Negocio</h4>
+        <ul class="detail-list">
+          <li>Incrementar la relevancia percibida de la oferta</li>
+          <li>Mejorar la probabilidad de conversión mediante personalización</li>
+          <li>Mayor percepción de control y satisfacción del cliente</li>
+          <li>Incremento en el ticket comercial por distribución de cupo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelector(`[data-tab="${id}"]`).classList.add('active');
+    document.getElementById(`tab-${id}`).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+</script>
+</body>
+</html>
